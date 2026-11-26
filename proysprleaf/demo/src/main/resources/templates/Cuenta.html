@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi cuenta | TechZone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" th:href="@{/css/cuentaest.css}">
+</head>
+
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" th:href="@{/index}"><i class="bi bi-cpu"></i> TechZone</a>
+      <div class="d-flex gap-2"><a class="btn btn-outline-light" th:href="@{/carrito}"><i class="bi bi-cart3"></i>
+          Carrito</a>
+        <a class="btn btn-outline-light" th:href="@{/index}"><i class="bi bi-house"></i> Volver al inicio</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-xl-6">
+        <div class="card shadow border-0 account-card">
+          <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+              <i class="bi bi-person-circle display-4 text-primary"></i>
+              <h1 class="h3 fw-bold mt-2">Mi cuenta</h1>
+              <p class="text-secondary mb-0">Inicia sesión o crea una cuenta en TechZone.</p>
+            </div>
+
+            <ul class="nav nav-pills nav-fill mb-4" id="cuentaTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane"
+                  type="button">Iniciar sesión</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="registro-tab" data-bs-toggle="pill" data-bs-target="#registroPane"
+                  type="button">Crear cuenta</button>
+              </li>
+            </ul>
+
+            <div id="estadoCuenta" class="alert alert-success d-none" role="status"></div>
+            <div id="mensajeCuenta" class="alert d-none" role="alert"></div>
+
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="loginPane">
+                <form id="formLogin" method="post" th:action="@{/api/auth/login}" novalidate>
+                  <div class="mb-3">
+                    <label for="loginCorreo" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="loginCorreo" name="correo" autocomplete="email" maxlength="120"
+                      placeholder="correo@ejemplo.com" required>
+                    <div class="invalid-feedback">Ingrese un correo electrónico válido.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="loginPassword" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="loginPassword" name="contrasena" autocomplete="current-password"
+                        minlength="6" required>
+                      <button class="btn btn-outline-secondary mostrar-clave" type="button" data-target="loginPassword"
+                        aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button>
+                      <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres.</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right"></i> Iniciar
+                    sesión</button>
+                </form>
+              </div>
+              <!-- en este podemos ver que el fomulario tiene las validaciones en donde no deja avanzar si no esta completo o este escrito de mala forma 3 -->
+              <div class="tab-pane fade" id="registroPane">
+                <form id="formRegistro" method="post" th:action="@{/api/auth/registro}" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <label for="registroNombre" class="form-label">Nombres</label>
+                      <input type="text" class="form-control" id="registroNombre" name="nombres" data-solo-letras minlength="2" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+([ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*"
+                        maxlength="60" required>
+                      <div class="invalid-feedback">Ingrese un nombre válido.</div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="registroApellidoPaterno" class="form-label">Primer apellido</label>
+                      <input type="text" class="form-control" id="registroApellidoPaterno" name="apellidoPaterno" data-solo-letras minlength="2"
+                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+([ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*" maxlength="50" required>
+                      <div class="invalid-feedback">Ingrese un primer apellido válido, sin números.</div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="registroApellidoMaterno" class="form-label">Segundo apellido (opcional)</label>
+                      <input type="text" class="form-control" id="registroApellidoMaterno" name="apellidoMaterno" data-solo-letras
+                        pattern="([A-Za-zÁÉÍÓÚáéíóúÑñÜü]+([ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*)?" maxlength="50">
+                      <div class="invalid-feedback">Ingrese un segundo apellido válido, sin números.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="registroCorreo" class="form-label">Correo electrónico</label>
+                      <input type="email" class="form-control" id="registroCorreo" name="correo" autocomplete="email" maxlength="120" required>
+                      <div class="invalid-feedback">Ingrese un correo electrónico válido.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="registroPassword" class="form-label">Contraseña</label>
+                      <div class="input-group">
+                        <input type="password" class="form-control" id="registroPassword" name="contrasena" autocomplete="new-password"
+                          minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" required>
+                        <button class="btn btn-outline-secondary mostrar-clave" type="button"
+                          data-target="registroPassword" aria-label="Mostrar contraseña"><i
+                            class="bi bi-eye"></i></button>
+                        <div class="invalid-feedback">Use mínimo 8 caracteres e incluya letras y números.</div>
+                      </div>
+                      <div class="form-text">Mínimo 8 caracteres, con al menos una letra y un número.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="registroConfirmar" class="form-label">Confirmar contraseña</label>
+                      <input type="password" class="form-control" id="registroConfirmar" autocomplete="new-password"
+                        required>
+                      <div class="invalid-feedback">Las contraseñas deben coincidir.</div>
+                    </div>
+                    <div class="col-12 form-check ms-2">
+                      <input class="form-check-input" type="checkbox" id="terminos" required>
+                      <label class="form-check-label" for="terminos">Acepto los términos y condiciones.</label>
+                      <div class="invalid-feedback">Debe aceptar los términos para continuar.</div>
+                    </div>
+                    <div class="col-12">
+                      <button class="btn btn-success w-100" type="submit"><i class="bi bi-person-plus"></i> Crear
+                        cuenta</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+      <script th:src="@{/javascript/api.js}"></script>
+      <script th:src="@{/javascript/validacion_campos.js}"></script>
+<script th:src="@{/javascript/formulario.js}"></script>
+  <script th:src="@{/javascript/carro.js}"></script>
+  <script th:src="@{/javascript/sesion.js}"></script>
+  <script th:src="@{/javascript/roles.js}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script th:src="@{/javascript/logeo.js}"></script>
+</body>
+
+</html>

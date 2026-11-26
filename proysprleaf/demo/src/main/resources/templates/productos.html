@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | TechZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <nav th:replace="~{navbar :: navegacion}"></nav>
+
+    <header class="page-banner d-flex align-items-center">
+        <div class="page-banner-overlay"></div>
+        <div class="container position-relative text-white text-center">
+            <span class="text-uppercase fw-bold small">Catálogo</span>
+            <h1 class="fw-bold mt-2">Nuestros productos</h1>
+            <p class="mb-0">
+                <a th:href="@{/index}" class="text-white-50 text-decoration-none">Inicio</a>
+                <span class="mx-1">/</span><span>Productos</span>
+            </p>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Explora por categoría</h2>
+                <p class="text-secondary">Encuentra los mejores productos tecnológicos.</p>
+            </div>
+
+            <!-- Solo categorías originales de TechZone, en el orden definido en el controlador -->
+            <ul class="nav nav-pills justify-content-center gap-2 mb-5">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#catalogo">Todos</a>
+                </li>
+                <li class="nav-item" th:each="cat : ${categorias}">
+                    <a class="nav-link pro"
+                       th:href="|#${#strings.toLowerCase(cat.nombreCategoria)}|"
+                       th:text="${cat.nombreCategoria}">Categoría</a>
+                </li>
+            </ul>
+
+            <div id="catalogo">
+                <div th:if="${#lists.isEmpty(productos)}" class="alert alert-info text-center">
+                    Por el momento no hay productos disponibles.
+                </div>
+
+                <!-- Una sección por categoría -->
+                <div class="mb-5" th:each="cat : ${categorias}"
+                     th:id="${#strings.toLowerCase(cat.nombreCategoria)}"
+                     th:with="articulos=${productosPorCategoria[cat.idCategoria]}">
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-grid text-primary"></i>
+                        <span th:text="${cat.nombreCategoria}">Categoría</span>
+                    </h4>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-sm-6 col-lg-3"
+                             th:each="producto : ${articulos}">
+                            <div class="card product-card h-100"
+                                 th:attr="data-id=${producto.idProducto},data-precio=${producto.precio},data-stock=${producto.stock},data-activo=${producto.activo}">
+                                <div class="product-image">
+                                    <img th:src="${producto.imagenUrl != null and !#strings.isEmpty(producto.imagenUrl)} ? @{${producto.imagenUrl}} : @{/imagenes/sin-imagen.webp}"
+                                         th:alt="${producto.nombreProducto}">
+                                </div>
+
+                                <div class="card-body d-flex flex-column">
+                                    <span class="badge bg-success mb-2" th:if="${producto.stock > 0}">Disponible</span>
+                                    <span class="badge bg-secondary mb-2" th:if="${producto.stock == 0}">Agotado</span>
+
+                                    <h5 class="card-title fw-bold" th:text="${producto.nombreProducto}">Producto</h5>
+                                    <p class="card-text text-secondary" th:text="${producto.descripcion}">Descripción</p>
+                                    <h4 class="fw-bold mt-auto"
+                                        th:text="${'S/ ' + #numbers.formatDecimal(producto.precio, 1, 2)}">S/ 0.00</h4>
+
+                                    <button class="btn btn-outline-primary ver-detalle" type="button"
+                                            th:attr="data-id=${producto.idProducto}">
+                                        <i class="bi bi-eye"></i> Ver detalles
+                                    </button>
+                                    <button class="btn btn-primary agregar-carrito mt-2" type="button"
+                                            th:attr="data-id=${producto.idProducto}"
+                                            th:disabled="${producto.stock == 0 or (usuarioVista.rol != null and usuarioVista.rol != 'CLIENTE')}">
+                                        <i class="bi bi-cart-plus"></i> Agregar al carrito
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-muted" th:if="${articulos == null or #lists.isEmpty(articulos)}">
+                        Aún no hay productos disponibles en esta categoría.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal original, conservado para integrarlo con carro.js -->
+    <div class="modal fade" id="productoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalles del producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="bi bi-box-seam display-1"></i>
+                    <h4 class="fw-bold" id="modalNombre"></h4>
+                    <p class="text-secondary" id="modalDescripcion"></p>
+                    <h4 class="fw-bold" id="modalPrecio"></h4>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="modalAgregar">
+                        <i class="bi bi-cart-plus"></i> Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{footer :: pied}"></footer>
+    <script th:src="@{/javascript/carro.js}"></script>
+    <script th:src="@{/javascript/roles.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

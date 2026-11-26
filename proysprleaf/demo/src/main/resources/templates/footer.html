@@ -1,0 +1,67 @@
+    <footer th:fragment="pied" class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="fw-bold">
+                        <i class="bi bi-cpu"></i>
+                        TechZone
+                    </h4>
+                    <p class="text-secondary">
+                        Tecnología de calidad al alcance de todos.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">
+                        Enlaces
+                    </h5>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a th:href="@{/index}" class="footer-link">
+                                Inicio
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/productos}" class="footer-link">
+                                Productos
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/index#ofertas}"class="footer-link">
+                                Ofertas
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/contacto}" class="footer-link">
+                                Contacto
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">
+                        Síguenos
+                    </h5>
+                    <div class="d-flex gap-3">
+
+                        <a href="#" class="social-link">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="#" class="social-link">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                        <a href="#" class="social-link">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-secondary">
+                <small>
+                    © 2026 TechZone. Todos los derechos reservados.
+                </small>
+            </div>
+        </div>
+    </footer>

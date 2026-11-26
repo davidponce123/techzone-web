@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos | TechZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+    <nav th:replace="~{navbar :: navegacion}"></nav>
+
+    <main class="container py-5">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="fw-bold">Gestión de productos</h1>
+                <p class="text-muted mb-0">
+                    Módulo CRUD conectado a MySQL mediante Spring Data JPA.
+                </p>
+            </div>
+
+            <a class="btn btn-outline-primary" th:href="@{/productos}">
+                Volver al catálogo
+            </a>
+        </div>
+
+        <!-- Mensajes -->
+        <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}">
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">
+        </div>
+
+        <!-- FORMULARIO -->
+        <section class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+
+                <h2 class="h4 mb-3" th:text="${editando} ? 'Editar producto' : 'Registrar producto'">
+                </h2>
+
+                <form th:object="${producto}" th:action="@{/vendedor/gestion_productos/guardar}" method="post">
+
+                    <!-- Mantener ID al editar -->
+                    <input type="hidden" th:field="*{idProducto}">
+
+                    <!-- Errores generales -->
+                    <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+                        <p class="mb-0" th:each="err : ${#fields.globalErrors()}" th:text="${err}">
+                        </p>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- NOMBRE -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="nombreProducto">
+                                Nombre *
+                            </label>
+
+                            <input id="nombreProducto" class="form-control" th:field="*{nombreProducto}"
+                                maxlength="100">
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('nombreProducto')}"
+                                th:errors="*{nombreProducto}">
+                            </div>
+                        </div>
+
+                        <!-- PRECIO -->
+                        <div class="col-md-3">
+                            <label class="form-label" for="precio">
+                                Precio (S/) *
+                            </label>
+
+                            <input id="precio" class="form-control" type="number" step="0.01" th:field="*{precio}" min="0.01" required>
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}">
+                            </div>
+                        </div>
+
+                        <!-- STOCK -->
+                        <div class="col-md-3">
+                            <label class="form-label" for="stock">
+                                Stock *
+                            </label>
+
+                            <input id="stock" class="form-control" type="number" step="1" th:field="*{stock}" min="0" max="1000000" required>
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}">
+                            </div>
+                        </div>
+
+                        <!-- CATEGORÍA -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="categoria">
+                                Categoría *
+                            </label>
+
+                            <select id="categoria" class="form-select" th:field="*{categoria.idCategoria}" required>
+
+                                <option value="">
+                                    Seleccione una categoría
+                                </option>
+
+                                <option th:each="cat : ${categorias}" th:value="${cat.idCategoria}"
+                                    th:text="${cat.nombreCategoria}">
+                                </option>
+                            </select>
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('categoria.idCategoria')}" th:errors="*{categoria.idCategoria}"></div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('categoria')}"
+                                th:errors="*{categoria}">
+                            </div>
+                        </div>
+
+                        <!-- IMAGEN -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="imagenUrl">
+                                Ruta de imagen
+                            </label>
+
+                            <input id="imagenUrl" class="form-control" th:field="*{imagenUrl}" maxlength="255"
+                                placeholder="/imagenes/producto.webp">
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('imagenUrl')}"
+                                th:errors="*{imagenUrl}">
+                            </div>
+                        </div>
+
+                        <!-- DESCRIPCIÓN -->
+                        <div class="col-12">
+                            <label class="form-label" for="descripcion">
+                                Descripción
+                            </label>
+
+                            <textarea id="descripcion" class="form-control" th:field="*{descripcion}" maxlength="500"
+                                rows="3">
+                        </textarea>
+
+                            <div class="text-danger small" th:if="${#fields.hasErrors('descripcion')}"
+                                th:errors="*{descripcion}">
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="col-12 d-flex gap-2">
+
+                            <button class="btn btn-primary" type="submit"
+                                th:text="${editando} ? 'Guardar cambios' : 'Registrar producto'">
+                            </button>
+
+                            <a th:if="${editando}" class="btn btn-outline-secondary"
+                                th:href="@{/vendedor/gestion_productos}">
+                                Cancelar
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- TABLA DE PRODUCTOS -->
+        <section class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h2 class="h4 mb-3">Productos registrados</h2>
+
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="item : ${productos}">
+
+                                <td th:text="${item.idProducto}"></td>
+
+                                <td th:text="${item.nombreProducto}"></td>
+
+                                <td th:text="${item.categoria != null ? item.categoria.nombreCategoria : '-'}"></td>
+
+                                <td th:text="${'S/ ' + #numbers.formatDecimal(item.precio, 1, 2)}"></td>
+
+                                <td th:text="${item.stock}"></td>
+                                <td>
+                                    <span th:if="${item.activo}" class="badge bg-success">
+                                        Activo
+                                    </span>
+
+                                    <span th:unless="${item.activo}" class="badge bg-secondary">
+                                        Inactivo
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+
+                                        <!-- EDITAR -->
+                                        <a class="btn btn-sm btn-outline-primary"
+                                            th:href="@{/vendedor/gestion_productos/editar/{id}(id=${item.idProducto})}">
+                                            Editar
+                                        </a>
+
+                                        <!-- DESACTIVAR -->
+                                        <form th:if="${item.activo}" method="post"
+                                            th:action="@{/vendedor/gestion_productos/desactivar/{id}(id=${item.idProducto})}">
+
+                                            <button class="btn btn-sm btn-outline-warning" type="submit">
+                                                Desactivar
+                                            </button>
+                                        </form>
+
+                                        <!-- REACTIVAR -->
+                                        <form th:unless="${item.activo}" method="post"
+                                            th:action="@{/vendedor/gestion_productos/activar/{id}(id=${item.idProducto})}">
+
+                                            <button class="btn btn-sm btn-outline-success" type="submit">
+                                                Reactivar
+                                            </button>
+                                        </form>
+
+                                        <!-- ELIMINAR DEFINITIVAMENTE -->
+                                        <form th:if="${usuarioVista.rol == 'ADMINISTRADOR'}" method="post"
+                                            th:action="@{/vendedor/gestion_productos/eliminar/{id}(id=${item.idProducto})}"
+                                            onsubmit="return confirm('¿Eliminar definitivamente este producto de MySQL? Esta acción no se puede deshacer.');">
+
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Eliminar
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                    </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(productos)}">
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Todavía no hay productos registrados.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer th:replace="~{footer :: pied}"></footer>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechZone</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link th:href="@{/css/estilos.css}" rel="stylesheet"></head>
+<body class="bg-light"><nav th:replace="~{navbar :: navegacion}"></nav>
+<main class="container py-5">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><h1 class="fw-bold">Mis compras</h1><p class="text-secondary mb-0">Consulta únicamente tus pedidos registrados en TechZone.</p></div><a th:href="@{/productos}" class="btn btn-primary">Ver catálogo</a></div>
+<div class="alert alert-info" th:if="${#lists.isEmpty(compras)}">Todavía no tienes compras registradas.</div>
+<div class="card shadow-sm mb-3" th:each="compra : ${compras}"><div class="card-body">
+<div class="d-flex flex-wrap justify-content-between gap-2"><h2 class="h5" th:text="|Boleta N.º ${compra.id()}|"></h2><span class="badge text-bg-success align-self-center" th:text="${compra.estado()}"></span></div>
+<p class="small text-secondary" th:text="${#strings.replace(compra.fecha(), 'T', ' ')}"></p>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th></tr></thead><tbody>
+<tr th:each="linea : ${compra.productos()}"><td th:text="${linea.nombre()}"></td><td th:text="${linea.cantidad()}"></td><td th:text="|S/ ${#numbers.formatDecimal(linea.subtotal(),1,2)}|"></td></tr>
+</tbody></table></div><p class="text-end fw-bold mb-0" th:text="|Total con envío: S/ ${#numbers.formatDecimal(compra.total(),1,2)}|"></p>
+</div></div>
+</main><footer th:replace="~{footer :: pied}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/javascript/carro.js}"></script></body></html>

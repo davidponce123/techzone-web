@@ -1,0 +1,74 @@
+<th:block th:fragment="navegacion">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/index}">
+                <i class="bi bi-cpu"></i> TechZone
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-lg offcanvas-start text-bg-dark" tabindex="-1" id="menuPrincipal"
+                aria-labelledby="menuPrincipalLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title fw-bold" id="menuPrincipalLabel">
+                        <i class="bi bi-cpu"></i> TechZone
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a id="btn-inicio" class="nav-link active" th:href="@{/index}">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/productos}">Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/index#ofertas}">Ofertas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/contacto}">Contacto</a>
+                        </li>
+                        <li class="nav-item" th:if="${usuarioVista.rol == 'ADMINISTRADOR' or usuarioVista.rol == 'VENDEDOR'}">
+                            <a class="nav-link" data-panel-rol th:href="@{/panel_roles}">
+                                <i class="bi bi-speedometer2"></i> Panel
+                            </a>
+                        </li>
+                        <li class="nav-item" th:if="${usuarioVista.rol == 'ADMINISTRADOR' or usuarioVista.rol == 'VENDEDOR'}">
+                            <a class="nav-link" data-panel-rol th:href="@{/vendedor/gestion_productos}">
+                                <i class="bi bi-box-seam"></i> Gestionar productos
+                            </a>
+                        </li>
+                        <li class="nav-item" th:if="${usuarioVista.rol == 'CLIENTE'}"><a class="nav-link" th:href="@{/mis-compras}">Mis compras</a></li>
+                        <li class="nav-item" th:if="${usuarioVista.rol == 'ADMINISTRADOR'}"><a class="nav-link" th:href="@{/admin/consultas}">Consultas</a></li>
+                    </ul>
+                    <a class="btn btn-outline-light mt-3 mt-lg-0 me-2 position-relative" th:href="@{/carrito}"
+                        id="btnCarritoNav" th:if="${usuarioVista.rol == null or usuarioVista.rol == 'CLIENTE'}">
+                        <i class="bi bi-cart3"></i> Carrito
+                        <span class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle"
+                            id="contadorCarrito">0</span>
+                    </a>
+                    <a class="btn btn-outline-light mt-3 mt-lg-0 me-2" th:href="@{/Cuenta}"
+                        th:if="${usuarioVista.id == null}" id="usuario" data-cuenta-boton>
+                        <img th:src="@{/imagenes/usuario.png}" alt="usuario" class="user"> Iniciar Sesión
+                    </a>
+                    <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0" th:if="${usuarioVista.id != null}">
+                        <span class="text-white small">
+                            <i class="bi bi-person-check"></i> Hola,
+                            <strong th:text="${usuarioVista.nombre}">Usuario</strong>
+                            <span class="badge bg-success ms-1" th:text="${usuarioVista.rol}">CLIENTE</span>
+                        </span>
+                        <button class="btn btn-outline-light btn-sm" type="button" id="btnCerrarSesion">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- El script está dentro del fragmento, así se incluye en todas las vistas que usan este navbar. -->
+    <script th:src="@{/javascript/api.js}"></script>
+    <script th:src="@{/javascript/sesion.js}"></script>
+</th:block>

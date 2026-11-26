@@ -1,0 +1,347 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+.bi-truck{
+    color: rgba(97, 84, 109, 0.808) !important;
+}
+.bi-shield-check{
+    color: rgba(97, 84, 109, 0.808) !important;
+}
+.bi-arrow-repeat{
+    color: rgba(97, 84, 109, 0.808) !important;
+}
+.bi-headset{
+    color: rgba(97, 84, 109, 0.808) !important;
+
+}
+.btn{
+    margin: 10px;
+}
+.textoex{
+    color:#35175c;
+}
+.navbar-brand {
+    font-size: 1.4rem;
+}
+.btn-outline-primary{
+    color: #000000 !important;
+    border-color: #000000;
+}
+.textdes{
+    color: #35175c;
+}
+.textpro{
+    color: #35175c;
+}
+.textcon{
+    color: #35175c;
+}
+.bi-envelope{
+    color: #35175c !important;
+}
+.bi-telephone{
+    color: #35175c !important;
+}
+.bi-geo-alt{
+    color: #35175c !important;
+}
+.nav-link {
+    transition: 0.3s;
+    color: #ffffff;
+}
+.pro{
+    color: #000000 !important;
+}
+.pro:hover{
+    color: rgba(97, 84, 109, 0.808) !important;
+}
+.nav-link:hover {
+    color: rgba(97, 84, 109, 0.808);
+}
+.nav-smartphones-todos.active {
+    background-color: #40136b !important;
+    color: #ffffff !important;
+}
+
+.bi-phone{
+    color: #35175c !important;
+}
+.bi-laptop{
+    color: #35175c !important;    
+}
+.bi-headphones{
+    color: #35175c !important;    
+}
+.bi-controller{
+    color: #35175c !important;    
+}
+
+.hero {
+    position: relative;
+    min-height: 85vh;
+    background-image: url("/imagenes/laptop-with-glowing-screen-table-dark-top-view-copy-space.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+.btn-primary:hover{
+    border-color: #ffffff !important;
+    background-color: #6e37b6 !;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(13, 20, 38, 0.88) 0%,
+        rgba(13, 20, 38, 0.55) 55%,
+        rgba(13, 20, 38, 0.25) 100%
+    );
+}
+
+.hero .lead {
+    color: #e9ecef;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+.btn-primary {
+  background-color: #25157c !important;
+    color: #ffffff;
+  border-color: #ffffff;
+}
+
+.page-banner {
+    position: relative;
+    min-height: 60vh;
+    background-image: url("/imagenes/Gaming_setup_hp.avif");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.page-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 20, 38, 0.75);
+}
+
+.modal-body .bi-box-seam {
+    color: #9b59b6 !important;
+}
+
+.benefits-strip {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eef0f2; 
+}
+
+.modal-body .bi-box-seam {
+    color: rgb(74, 24, 114) !important;
+}
+.category-card {
+    border: none;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+.category-icon {
+    font-size: 4rem;
+    color: purple;
+}
+
+.ver-detalle:hover{
+    background-color: #c5bad3;
+    border-color: #e9ecef;
+}
+/* ================================
+   PRODUCTOS
+================================ */
+
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+    height: 220px;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: #0d6efd;
+}
+
+.product-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+.product-card {
+    min-height: 480px;
+}
+
+.product-card .card-body {
+    padding: 1.25rem;
+}
+
+/* ================================
+   CARRUSEL DE OFERTAS
+================================ */
+
+.offer-slide {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imagen ocupa todo el carrusel */
+.offer-slide img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Capa oscura sobre la imagen */
+.offer-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* Texto encima de la imagen */
+.offer-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    max-width: 700px;
+    padding: 30px;
+}
+
+.offer-content h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.offer-content p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer-link {
+    color: #adb5bd;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer-link:hover {
+    color: rgba(97, 84, 109, 0.808);
+}
+
+.social-link {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    color: rgba(97, 84, 109, 0.808);
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 576px) {
+
+    .hero {
+        text-align: center;
+        min-height: 70vh;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .offer-slide {
+        min-height: 350px;
+        padding: 30px !important;
+    }
+
+}
+.user{
+    height: 2rem;
+    width: 2rem;
+}
+.btn-outline-light:hover {
+  background-color: #35175c !important; /* Color de fondo al pasar el cursor */
+  border-color: #ffffff !important;     /* Color del borde al pasar el cursor */
+  color: #ffffff !important;            /* Color del texto e icono */
+}
+/* ================= CARRITO Y CHECKOUT ================= */
+#contadorCarrito {
+    font-size: .7rem;
+}
+
+.product-card .agregar-carrito,
+.product-card .ver-detalle {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.product-card .agregar-carrito:hover,
+.product-card .ver-detalle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .35rem .8rem rgba(0, 0, 0, .12);
+}
+/* Campos de texto contenidos: el usuario no puede redimensionar la caja hacia afuera. */
+form .form-control, form .form-select {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+form textarea.form-control {
+    resize: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+}
+form .row > div, .card-body { min-width: 0; }

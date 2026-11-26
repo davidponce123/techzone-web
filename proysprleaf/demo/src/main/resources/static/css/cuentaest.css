@@ -1,0 +1,100 @@
+.btn-outline-light:hover {
+  background-color: #443064 !important;
+  border-color: #b9b7bd!important;
+  color: #ffffff !important;
+}
+
+.login {
+  height: 2rem;
+  width: 2rem;
+}
+
+/* ==========================================================================
+   ESTILOS PERSONALIZADOS PARA TECHZONE (cuentaest.css)
+   ========================================================================== */
+
+/* 1. LAS PESTAÑAS SUPERIORES (Tabs: Iniciar sesión / Crear cuenta) */
+#cuentaTabs .nav-link {
+  color: #6c757d;            /* Color del texto no seleccionado */
+  background-color: #f8f9fa; /* Fondo no seleccionado */
+  border: 1px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+/* Hover en las pestañas */
+#cuentaTabs .nav-link:hover {
+  color: #000000;
+  background-color: #e2e6ea;
+}
+
+/* Pestaña activa (La seleccionada actualmente) */
+#cuentaTabs #login-tab.active,
+#cuentaTabs #registro-tab.active {
+  background-color: #25157c !important; /* Cambia este color por tu primario */
+  color: #ffffff !important;            /* Texto de pestaña activa */
+  border-color: #25157c !important;
+  font-weight: bold;
+}
+
+
+/* 2. BOTÓN PRINCIPAL: INICIAR SESIÓN (Dentro del formulario) */
+#formLogin button[type="submit"] {
+  background-color: #25157c; /* Color por defecto azul */
+  border-color: #25157c;
+  transition: all 0.3s ease;
+}
+#formLogin button[type="submit"]:hover {
+  background-color: #4a0e81; /* Color al pasar el cursor */
+  border-color: #4a0e81;
+}
+
+
+/* 3. BOTÓN PRINCIPAL: CREAR CUENTA (El que pediste personalizar) */
+#formRegistro button[type="submit"] {
+  background-color: #6027aa; /* Color verde original de Bootstrap, cámbialo si deseas */
+  border-color: #6027aa;
+  font-weight: 600;
+  padding: 10px;             /* Un poco más alto para que resalte */
+  transition: all 0.3s ease;
+}
+#formRegistro button[type="submit"]:hover {
+  background-color: #4a0e81; /* Verde más oscuro al hacer hover */
+  border-color: #4a0e81;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Efecto de elevación */
+}
+
+/* 4. ELEMENTOS INTERNOS DEL CUADRO (Inputs, Checkbox y Ojo de contraseña) */
+
+/* Campos de texto (Inputs) cuando el usuario hace clic en ellos */
+.account-card .form-control:focus {
+  border-color: #25093f;                 /* Color del borde al enfocar */
+  box-shadow: 0 0 0 0.25 quarter rgba(13, 110, 253, 0.25); /* Brillo de enfoque */
+}
+
+/* El botón del ojo para mostrar la contraseña */
+.account-card .mostrar-clave {
+  background-color: #f8f9fa;
+  color: #495057;
+  border-color: #ced4da;
+}
+.account-card .mostrar-clave:hover {
+  background-color: #e2e6ea;
+  color: #212529;
+}
+
+/* El Checkbox de términos y condiciones */
+#terminos:checked {
+  background-color: #000000; /* Color cuando está marcado */
+  border-color: #000000;
+}
+
+/* 5. DISEÑO GENERAL DE LA TARJETA (Opcional, para refinar la caja) */
+.account-card {
+  border-radius: 12px !important; /* Bordes más modernos y suaves */
+  overflow: hidden;
+}
+
+/* Icono redondo superior de "Mi cuenta" */
+.account-card .bi-person-circle {
+  color: #071e2c !important; /* Color del icono del usuario grande */
+}
