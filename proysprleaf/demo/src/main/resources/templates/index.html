@@ -29,7 +29,7 @@
 
                     <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
 
-                        <a th:href="@{/productos}" class="btn btn-primary btn-lg">
+                        <a th:href="@{/productos}" class="btn btn-ver btn-lg">
                             Ver Productos
                         </a>
 
@@ -123,7 +123,7 @@
                                 Los últimos modelos y accesorios móviles.
                             </p>
 
-                            <a th:href="@{/productos#smartphones}" class="btn btn-outline-primary">
+                            <a th:href="@{/productos#smartphones}" class="btn btn-explorar">
                                 Explorar
                             </a>
 
@@ -151,7 +151,7 @@
                                 Equipos para estudiar, trabajar y crear.
                             </p>
 
-                            <a th:href="@{/productos#laptops}" class="btn btn-outline-primary">
+                            <a th:href="@{/productos#laptops}" class="btn btn-explorar">
                                 Explorar
                             </a>
 
@@ -179,7 +179,7 @@
                                 Audífonos, parlantes y accesorios de audio.
                             </p>
 
-                            <a th:href="@{/productos#audio}" class="btn btn-outline-primary">
+                            <a th:href="@{/productos#audio}" class="btn btn-explorar">
                                 Explorar
                             </a>
 
@@ -207,7 +207,7 @@
                                 Periféricos y accesorios para gamers.
                             </p>
 
-                            <a th:href="@{/productos#gaming}" class="btn btn-outline-primary">
+                            <a th:href="@{/productos#gaming}" class="btn btn-explorar">
                                 Explorar
                             </a>
 
@@ -279,7 +279,7 @@
             </div>
 
             <div class="text-center mt-5">
-                <a th:href="@{/productos}" class="btn btn-outline-primary btn-lg">
+                <a th:href="@{/productos}" class="btn btn-ver-productos btn-lg">
                     Ver todos los productos
                 </a>
             </div>
@@ -493,7 +493,7 @@
                                         <div class="invalid-feedback">Escribe un primer apellido válido, sin números.</div>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label" for="segundoApellido">Segundo apellido (opcional)</label>
+                                        <label class="form-label" for="segundoApellido">Segundo apellido</label>
                                         <input type="text" class="form-control" id="segundoApellido" name="segundoApellido"
                                             placeholder="Ingrese su segundo apellido" maxlength="50"
                                             pattern="([A-Za-zÁÉÍÓÚáéíóúÑñÜü]+([ '\-][A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*)?"

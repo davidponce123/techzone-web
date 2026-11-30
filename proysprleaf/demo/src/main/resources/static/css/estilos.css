@@ -93,7 +93,7 @@ body {
 }
 .btn-primary:hover{
     border-color: #ffffff !important;
-    background-color: #6e37b6 !;
+    background-color: #1c1820 !;
 }
 .hero-overlay {
     position: absolute;
@@ -169,6 +169,117 @@ body {
 /* ================================
    PRODUCTOS
 ================================ */
+
+/* Botón Ver detalles */
+.product-card .ver-detalle {
+    color: #212529;
+    background-color: transparent;
+    border: 1px solid #212529;
+    border-radius: 8px;
+    font-weight: 600;
+
+}
+
+/* Efecto al pasar el cursor */
+.product-card .ver-detalle:hover {
+    color: #000000;
+    background-color: #eae8ee;
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(91, 0, 166, 0.25);
+}
+
+/* Evitar el azul al hacer clic o mantener seleccionado */
+.product-card .ver-detalle:focus,
+.product-card .ver-detalle:active,
+.product-card .ver-detalle:focus-visible {
+    color: #000000;
+    background-color: #dfdbe7;
+    border-color: #000000;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Evitar que Bootstrap vuelva a aplicar el azul al hacer clic */
+.product-card .ver-detalle:active:focus {
+    box-shadow: none;
+}
+/* Botón Explorar */
+.category-card .btn-explorar {
+    color: #212529;
+    background-color: transparent;
+    border: 1px solid #212529;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.category-card .btn-explorar:hover {
+    color: #000000;
+    background-color: #eae8ee;
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(91, 0, 166, 0.25);
+}
+
+/* Efecto al hacer clic o seleccionar */
+.category-card .btn-explorar:focus,
+.category-card .btn-explorar:active,
+.category-card .btn-explorar:focus-visible {
+    color: #000000;
+    background-color: #dfdbe7;
+    border-color: #000000;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Evitar el azul de Bootstrap */
+.category-card .btn-explorar:active:focus {
+    box-shadow: none;
+}
+/* Botón Ver todos los productos */
+.btn-ver-productos {
+    color: #212529;
+    background-color: transparent;
+    border: 1px solid #212529;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.btn-ver-productos:hover {
+    color: #000000;
+    background-color: #eae8ee;
+    border-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(91, 0, 166, 0.25);
+}
+
+/* Efecto al hacer clic o seleccionar */
+.btn-ver-productos:focus,
+.btn-ver-productos:active,
+.btn-ver-productos:focus-visible {
+    color: #000000;
+    background-color: #dfdbe7;
+    border-color: #000000;
+    box-shadow: none;
+    outline: none;
+}
+
+.btn-ver-productos:active:focus {
+    box-shadow: none;
+}
+
+.btn-ver{
+    color: white;
+    border-color: white ;
+}
+.btn-ver:hover{
+    border-color: white;
+    background-color: #35175c !important;
+}
 
 .product-card {
     border: none;
